@@ -13,6 +13,6 @@ namespace stock_management.Domain.Interfaces.Repository
     {
         public Task<DefaultResponse> CreateProduct(ProductDTO product);
 
-        public Task<List<Product>> ReadProducts();
+        public Task<List<Product>> ReadProducts(ReadProductDTO readDTO);
     }
 }

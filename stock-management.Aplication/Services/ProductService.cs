@@ -49,13 +49,13 @@ namespace stock_management.Aplication.Services
             return response;
         }
 
-        public async Task<List<Product>> ReadProducts()
+        public async Task<List<Product>> ReadProducts(ReadProductDTO read)
         {
             List<Product> products = new List<Product>();
 
             try
             {
-                products = await _productRepository.ReadProducts();
+                products = await _productRepository.ReadProducts(read);
 
                 return products;
             } catch (Exception ex)

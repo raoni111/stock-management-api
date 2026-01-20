@@ -4,6 +4,7 @@ using stock_management.Domain.DTOs.Request;
 using stock_management.Domain.DTOs.Responses;
 using stock_management.Domain.Entities;
 using stock_management.Domain.Interfaces.Services;
+using System.ComponentModel;
 
 namespace stock_management.Controllers
 {
@@ -35,13 +36,14 @@ namespace stock_management.Controllers
         }
 
         [HttpGet("/")]
+        [Description("Rota que busca produtos, e filtra por nome de produto")]
         [ProducesDefaultResponseType(typeof(List<Product>))] 
-        public async Task<ActionResult> ReadProducts()
+        public async Task<ActionResult> ReadProducts([FromQuery] ReadProductDTO read)
         {
             List<Product> products = new List<Product>();
             try
             {
-                products = await _productService.ReadProducts();
+                products = await _productService.ReadProducts(read);
 
                 return Ok(products);
             } catch (Exception)

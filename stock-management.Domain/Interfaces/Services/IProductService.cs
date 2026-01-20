@@ -8,6 +8,6 @@ namespace stock_management.Domain.Interfaces.Services
     {
         public Task<DefaultResponse> CreateProduct(ProductDTO product);
 
-        public Task<List<Product>> ReadProducts();
+        public Task<List<Product>> ReadProducts(ReadProductDTO read);
     }
 }

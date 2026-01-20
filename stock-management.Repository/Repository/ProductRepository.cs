@@ -50,15 +50,24 @@ namespace stock_management.Repository.Repository
             }
         }
 
-        public async Task<List<Product>> ReadProducts()
+        public async Task<List<Product>> ReadProducts(ReadProductDTO readDTO)
         {
             List<Product> products = new List<Product>();
 
             try
             {
-                products = await _context.Set<Product>().ToListAsync();
+                var query = _context.Set<Product>().AsNoTracking();
 
-                return products;
+                if (!String.IsNullOrEmpty(readDTO.Query))
+                {
+                    query = query.Where(p => p.Name.Contains(readDTO.Query));
+                }
+
+                var skipLimit = readDTO.Limit > 100 ? 100 : readDTO.Limit;
+
+                query = query.Skip(readDTO.Skip).Take(skipLimit);
+
+                return await query.ToListAsync();
             } catch (Exception ex)
             {
                 throw new Exception(ex.Message);

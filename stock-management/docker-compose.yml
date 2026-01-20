@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: stock-mysql
+    restart: always
+    environment:
+      # 1. Senha do Administrador (Root)
+      MYSQL_ROOT_PASSWORD: AdminPassword123!
+      
+      # 2. Criação automática do Banco de Dados
+      MYSQL_DATABASE: StockDb
+      
+      # 3. Usuário e Senha específicos para a Aplicação (Melhor prática de segurança)
+      MYSQL_USER: root
+      MYSQL_PASSWORD: raoni123
+      
+      # 4. Configurações extras (Opcional)
+      TZ: America/Sao_Paulo  # Define o fuso horário do container
+      
+    ports:
+      - "3306:3306"  # Porta padrão do MySQL (Diferente da 1433 do SQL Server)
+      
+    volumes:
+      - mysql_data:/var/lib/mysql # Caminho interno onde o MySQL salva dados
+      
+    # Comando para garantir compatibilidade de autenticação com drivers antigos/atuais
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+volumes:
+  mysql_data:

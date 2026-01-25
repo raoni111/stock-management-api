@@ -9,5 +9,7 @@ namespace stock_management.Domain.Interfaces.Services
         public Task<DefaultResponse> CreateProduct(ProductDTO product);
 
         public Task<List<Product>> ReadProducts(ReadProductDTO read);
+
+        public Task<DefaultResponse> DelectProduct(Guid id);
     }
 }

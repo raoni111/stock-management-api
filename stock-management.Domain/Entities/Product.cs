@@ -2,7 +2,7 @@
 {
     public class Product
     {
-        public Guid Id = Guid.NewGuid();
+        public Guid Id { get; set; } = Guid.NewGuid();
         public string Name { get; set; }
 
         public int Amount { get; set; }
@@ -21,5 +21,7 @@
             Price = price;
             Updated_at = updated_at;
         }
+        
+        public Product() { }
     }
 }

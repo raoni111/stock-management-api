@@ -63,5 +63,29 @@ namespace stock_management.Aplication.Services
                 throw new Exception(ex.Message);
             }
         }
+
+        public async Task<DefaultResponse> DelectProduct(Guid id)
+        {
+            DefaultResponse response = new DefaultResponse();
+
+            try
+            {
+                Product? product = await _productRepository.GetProductById(id);
+
+                if (product == null)
+                {
+                    response.Message = "Produto não encontrado";
+                    response.Success = false;
+                    return response;
+                }
+
+                response = await _productRepository.DelectProduct(product);
+
+                return response;
+            } catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
     }
 }

@@ -21,6 +21,6 @@ namespace stock_management.Domain.Entities
             Amount = amount;
         }
 
-        protected ProductSale() { }
+        public ProductSale() { }
     }
 }

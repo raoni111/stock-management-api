@@ -3,13 +3,8 @@ using stock_management.Domain.DTOs.Request;
 using stock_management.Domain.DTOs.Responses;
 using stock_management.Domain.Entities;
 using stock_management.Domain.Interfaces.Repository;
-using stock_management.Repository.Configurations;
 using stock_management.Repository.database;
-using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace stock_management.Repository.Repository
 {
@@ -56,7 +51,13 @@ namespace stock_management.Repository.Repository
 
             try
             {
-                var query = _context.Set<Product>().AsNoTracking();
+                var query = _context.Set<Product>().AsNoTracking().Select((p) => new Product { 
+                    Id = p.Id,
+                    Name = p.Name,
+                    Amount = p.Amount,
+                    Price = p.Price,
+                    Created_at = p.Created_at
+                });
 
                 if (!String.IsNullOrEmpty(readDTO.Query))
                 {
@@ -65,9 +66,45 @@ namespace stock_management.Repository.Repository
 
                 var skipLimit = readDTO.Limit > 100 ? 100 : readDTO.Limit;
 
-                query = query.Skip(readDTO.Skip).Take(skipLimit);
+                query = query.OrderBy(p => p.Created_at).Skip(readDTO.Skip).Take(skipLimit);
 
                 return await query.ToListAsync();
+            } catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
+
+        public async Task<Product?> GetProductById(Guid id)
+        {
+            try
+            {
+                Product product = new Product();
+
+                var query = _context.Set<Product>().Where(p => p.Id == id);
+
+                product = await query.SingleAsync();
+
+                return product;
+            } catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
+        public async Task<DefaultResponse> DelectProduct(Product product)
+        {
+            try
+            {
+                _context.Remove(product);
+
+                await _context.SaveChangesAsync();
+
+                return new DefaultResponse
+                {
+                    Success = true,
+                    Message = "Produto deletado com sucesso",
+                };
             } catch (Exception ex)
             {
                 throw new Exception(ex.Message);

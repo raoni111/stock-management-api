@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using stock_management.Aplication.Services;
 using stock_management.Domain.DTOs.Request;
 using stock_management.Domain.DTOs.Responses;
 using stock_management.Domain.Entities;
@@ -8,8 +7,9 @@ using System.ComponentModel;
 
 namespace stock_management.Controllers
 {
+
     [ApiController]
-    [Route("api/[Controller]")]
+    [Route("[controller]")]
     public class ProductController : ControllerBase
     {
         IProductService _productService;
@@ -19,9 +19,9 @@ namespace stock_management.Controllers
             _productService = productService;
         }
 
-        [HttpPost("/")]
+        [HttpPost("/api/product/")]
         [ProducesDefaultResponseType(typeof(DefaultResponse))]
-        public async Task<ActionResult> CreateProduct(ProductDTO product)
+        public async Task<ActionResult> CreateProduct([FromBody] ProductDTO product)
         {
             DefaultResponse response = new DefaultResponse();
 
@@ -35,7 +35,7 @@ namespace stock_management.Controllers
             return Ok(response);
         }
 
-        [HttpGet("/")]
+        [HttpGet("/api/product/")]
         [Description("Rota que busca produtos, e filtra por nome de produto")]
         [ProducesDefaultResponseType(typeof(List<Product>))] 
         public async Task<ActionResult> ReadProducts([FromQuery] ReadProductDTO read)
@@ -46,9 +46,24 @@ namespace stock_management.Controllers
                 products = await _productService.ReadProducts(read);
 
                 return Ok(products);
-            } catch (Exception)
+            } catch (Exception ex)
             {
                 return BadRequest("Erro ao buscar produtos");
+            }
+        }
+
+        [HttpDelete("/api/product/{id:Guid}")]
+        [ProducesDefaultResponseType(typeof(List<Product>))]
+        public async Task<ActionResult> DeleteProduct(Guid id)
+        {
+            try
+            {
+                DefaultResponse response = await _productService.DelectProduct(id);
+
+                return Ok(response);
+            } catch (Exception ex)
+            {
+                return BadRequest("Erro ao deletar produto");
             }
         }
     }

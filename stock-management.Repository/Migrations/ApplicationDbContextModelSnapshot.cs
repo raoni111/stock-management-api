@@ -70,7 +70,7 @@ namespace stock_management.Repository.Migrations
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("Product_Sale", (string)null);
+                    b.ToTable("Product_Sales", (string)null);
                 });
 
             modelBuilder.Entity("stock_management.Domain.Entities.ProductSale", b =>

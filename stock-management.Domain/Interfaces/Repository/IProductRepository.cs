@@ -14,5 +14,9 @@ namespace stock_management.Domain.Interfaces.Repository
         public Task<DefaultResponse> CreateProduct(ProductDTO product);
 
         public Task<List<Product>> ReadProducts(ReadProductDTO readDTO);
+
+        public Task<Product?> GetProductById(Guid id);
+
+        public Task<DefaultResponse> DelectProduct(Product product);
     }
 }

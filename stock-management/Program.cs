@@ -8,10 +8,23 @@ using stock_management.Repository.Repository;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Logging.ClearProviders();
+builder.Logging.AddConsole();
+builder.Logging.AddDebug();
+
 // Add services to the container.
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowMySpecificOrigins",
+        builder => builder
+            .WithOrigins("*")
+            .AllowAnyHeader() 
+            .AllowAnyMethod());
+});
 
 builder.Services.AddSwaggerGen(c =>
 {
@@ -28,10 +41,22 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
 builder.Services.AddTransient<IProductService, ProductService>();
 builder.Services.AddTransient<IProductRepository, ProductRepository>();
+builder.Services.AddTransient<IProductSaleService, ProductSaleService>();
+builder.Services.AddTransient<IProductSaleRepository, ProductSaleRepository>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+app.Use(async (context, next) =>
+{
+    context.Response.Headers.Append("Referrer-Policy", "strict-origin-when-cross-origin");
+    await next();
+});
+
+
+app.UseRouting();
+app.UseCors("AllowMySpecificOrigins");
+
+app.UseAuthorization();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -43,7 +68,7 @@ app.UseSwaggerUI(c =>
     c.SwaggerEndpoint("/swagger/v1/swagger.json", "Api do gerenciado de estoque");
 });
 
-app.UseHttpsRedirection();
+// app.UseHttpsRedirection();
 
 app.UseAuthorization();
 
